@@ -1,36 +1,112 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🛍️ FakeStore Labs — Learning Project (Bab × Beb)
 
-## Getting Started
+**Goal:** Learn and master API integration, React hooks, and reusable architecture  
+using the [FakeStore API](https://fakestoreapi.com).  
+**Stack:** Next.js 14 • TypeScript • Axios • CSS Modules • Context API  
+**Duration:** ~2 months (flexible — with explanations & code rewrites)
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🧭 Project Overview
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Folder | Description |
+|--------|--------------|
+| `app/` | Routes: `/products`, `/cart`, `/auth`, `/users` |
+| `src/lib/` | axios instance, format helpers |
+| `src/hooks/` | reusable custom hooks (`useToggle`, `useDebounce`, etc.) |
+| `src/context/` | global providers (Theme, Cart) |
+| `src/components/` | UI building blocks (ProductCard, Skeleton, Toast...) |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## ✅ Progress Roadmap
 
-## Learn More
+### 📅 WEEK 1–2: **Products Foundation**
+**Focus:** axios, useEffect, useRef, sorting, filtering, grouping
 
-To learn more about Next.js, take a look at the following resources:
+- [x] initialize Next.js app + folder structure  
+- [x] setup `src/lib/api.ts`, `src/types/fakestore.ts`  
+- [x] fetch products with `AbortController`  
+- [x] implement `filter`, `sort`, `useDeferredValue`, `useMemo`  
+- [x] group products by category (`new Map`)  
+- [ ] create `ProductCard` with CSS module  
+- [ ] polish design (dark mode, hover scale)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+🧠 *Concepts:* `useEffect(() => {...}, [])`, cleanup, derived vs source state
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+### 📅 WEEK 3–4: **Product Details & Categories**
+**Focus:** routing, params, reuse of axios helpers
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- [ ] dynamic route `/products/[id]` (single product view)  
+- [ ] related products (same category)  
+- [ ] `/categories` page (list + category fetch)  
+- [ ] loading skeleton + “back” navigation  
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+🧠 *Concepts:* `useParams`, `useRouter`, conditional rendering, component reuse
+
+---
+
+### 📅 WEEK 5–6: **Cart System (Local)**
+**Focus:** state + derived data + persistence
+
+- [ ] create `CartContext` (with `useState` or `useReducer`)  
+- [ ] helpers: `addToCart`, `removeFromCart`, `getTotalPrice`, `clearCart`  
+- [ ] `/cart` page with totals and item counts  
+- [ ] persist to `localStorage`  
+- [ ] toast notifications  
+
+🧠 *Concepts:* Context API, custom hooks, localStorage persistence
+
+---
+
+### 📅 WEEK 7: **Auth & Server Carts**
+**Focus:** axios instance + interceptors + backend simulation
+
+- [ ] `/auth/login` page (`POST /auth/login`)  
+- [ ] store token securely (localStorage)  
+- [ ] axios interceptor for `Authorization` header  
+- [ ] use `/carts` (GET/POST/PUT/DELETE)  
+- [ ] sync local ↔ server cart (optimistic update)  
+
+🧠 *Concepts:* Axios interceptors, protected routes, optimistic UI
+
+---
+
+### 📅 WEEK 8: **Users & Final Polish**
+**Focus:** tables, a11y, deployment
+
+- [ ] `/users` list + profile page  
+- [ ] formatted address/phone view  
+- [ ] ErrorBoundary + retry button  
+- [ ] ThemeProvider + global dark/light toggle  
+- [ ] deploy to Vercel 🚀  
+
+🧠 *Concepts:* Accessibility basics (`aria-*`), error boundaries, deployment
+
+---
+
+## ✨ Optional Enhancements
+
+- [ ] Wishlist (favorites)  
+- [ ] Pagination / Infinite scroll  
+- [ ] URL search params sync (`useSearchParams`)  
+- [ ] Keyboard shortcuts (`/`, `Esc`, `Ctrl+K`)  
+- [ ] Skeletons & Suspense loading  
+- [ ] Command palette / filter modal
+
+---
+
+## 🧠 Study Log
+
+| Date | Topic | Summary |
+|------|--------|---------|
+| 2025-10-19 | `useToggle` | Created custom hook for boolean state; tested in Product page |
+| 2025-10-20 | `useEffect cleanup` | Learned to abort axios requests safely |
+| … | … | … |
+
+---
+
+## 🧩 Stack Setup
+

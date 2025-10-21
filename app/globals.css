@@ -1,7 +1,22 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --header-h: 70px;
+
+
+  
+  /* spacing tokens */
+
+  --space-1: 6px;
+  --space-2: 10px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --radius: 12px;
+  --shadow: 0 6px 24px rgba(17, 15, 15, 0.18);
 }
+
+
+
 
 @media (prefers-color-scheme: dark) {
   :root {
@@ -31,8 +46,12 @@ body {
 }
 
 a {
-  color: inherit;
+  color: #fff;
   text-decoration: none;
+}
+
+a:hover {
+  color: rgb(132, 206, 114);
 }
 
 @media (prefers-color-scheme: dark) {
