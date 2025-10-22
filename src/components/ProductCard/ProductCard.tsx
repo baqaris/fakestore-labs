@@ -1,12 +1,13 @@
 "use client";
 
 import styles from "./ProductCard.module.css";
-import { RawProducts } from "@/src/lib/products";
+import { RawProduct } from "@/src/lib/products";
+import Link from "next/link";
 
 type Props = {
-    p: RawProducts;
-    onAdd?: (p: RawProducts["id"]) => void;
-    onRemove?: (p: RawProducts["id"]) => void;
+    p: RawProduct;
+    onAdd?: (p: RawProduct["id"]) => void;
+    onRemove?: (p: RawProduct["id"]) => void;
     count?: number;
 }
 
@@ -21,7 +22,7 @@ export default function ProductCard({ p, onAdd, onRemove, count = 0 }: Props) {
                 </li>
              
                 <li className={styles.title}>
-                    <p>{p.title}</p>
+                   <Link href={`/products/${p.id}`}>{p.title}</Link>
                 </li>
                 <li className={styles.price}>
                     <p>USD - {p.price.toFixed(2)}</p>

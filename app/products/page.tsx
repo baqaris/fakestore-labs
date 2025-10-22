@@ -1,7 +1,7 @@
 "use client";
 
 
-import { fetchProduct, RawProducts } from "@/src/lib/products";
+import { fetchProduct, RawProduct } from "@/src/lib/products";
 import { useState,useMemo,useRef,useDeferredValue, useEffect } from "react";
 import styles from "./page.module.css";
 import axios from "axios";
@@ -11,7 +11,7 @@ import ProductCard from "@/src/components/ProductCard/ProductCard";
 export type SortKey = "" | "price_asc" | "price_desc" | "title_asc" | "title_desc";
 
 export default function ProductsPage(){
-  const [data, setData] = useState<RawProducts[]>([]);
+  const [data, setData] = useState<RawProduct[]>([]);
   const [sort, setSort] = useState<SortKey>("");
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(false);
@@ -20,7 +20,7 @@ export default function ProductsPage(){
   const ctrlRef = useRef<AbortController | null>(null);
 
 
-  function filter(list:RawProducts[], query: string){
+  function filter(list:RawProduct[], query: string){
     const s = query.trim().toLowerCase();
     if(!s) return list;
     return list.filter((p)=> p.title.toLowerCase().includes(s));
@@ -71,8 +71,8 @@ export default function ProductsPage(){
     })
   },[data, dSearch, sort]);
 
-  const categ = useMemo<[string, RawProducts[]][]>(()=>{
-    const map = new Map<string , RawProducts[]>();
+  const categ = useMemo<[string, RawProduct[]][]>(()=>{
+    const map = new Map<string , RawProduct[]>();
     for(const p of products){
       const cat = p.category?.trim() ?? "uncategorized";
       const list = map.get(cat) ?? [];
