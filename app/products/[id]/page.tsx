@@ -1,107 +1,107 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
-import { useParams, notFound } from "next/navigation";
-import Link from "next/link";
+import { useEffect, useState, useCallback, useRef } from "react";
+import styles from "./page.module.css";
 import axios from "axios";
+import { fetchProductById, type RawProduct } from "@/src/lib/products";
+import { useParams, notFound, useRouter } from "next/navigation";
 
-import { fetchProductByid,RawProduct } from "@/src/lib/products";
 
-export default function ProductIdPage() {
+export default function ProductById() {
+
+  const route = useRouter();
+
+  const [data, setData] = useState<RawProduct | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
   const params = useParams<{ id: string | string[] }>();
   const idStr = Array.isArray(params.id) ? params.id[0] : params.id;
   const productId = Number(idStr);
 
-  const [data, setData] = useState<RawProduct | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
-
   const ctrlRef = useRef<AbortController | null>(null);
 
-  const loadId = useCallback(async () => {
-    // ID ვალიდაცია
-    if (!Number.isFinite(productId) || productId <= 0) {
-      notFound(); // ან setError("Invalid id")
-      return;
-    }
+  if (!Number.isFinite || productId <= 0) {
+    return notFound();
+  }
 
-    // გაუქმე წინა რექვესთი
+  const loadById = useCallback(async () => {
+
     ctrlRef.current?.abort();
     const ctrl = new AbortController();
     ctrlRef.current = ctrl;
-
     try {
       setLoading(true);
       setError(null);
       setData(null);
-
-      const result = await fetchProductByid(productId, ctrl.signal);
-      setData(result);
+      const resById = await fetchProductById(productId, ctrl.signal);
+      setData(resById);
     } catch (e: unknown) {
       if (axios.isCancel(e)) return;
       if (axios.isAxiosError(e)) {
-        setError(e.message ?? "Loading failed");
+        setError(e?.message ?? "Loading product id failed")
       } else {
-        setError("ვერ ჩაიტვირთა!");
+        setError("Error");
       }
     } finally {
       setLoading(false);
       if (ctrlRef.current === ctrl) ctrlRef.current = null;
     }
+
   }, [productId]);
 
   useEffect(() => {
-    loadId();
+    loadById();
     return () => ctrlRef.current?.abort();
-  }, [loadId]);
+  }, [loadById]);
 
-  if (loading) {
-    return (
-      <div>
-        <p>Loading…</p>
-      </div>
-    );
-  }
 
-  if (error) {
-    return (
-      <div>
-        <p>Error: {error}</p>
-        <button onClick={loadId}>Reload</button>{" "}
-        <Link href="/products">Back</Link>
-      </div>
-    );
-  }
-
-  if (!data) return null;
-
-  return (
+  if (loading) return (
     <div>
-      <ul>
-        <li>
-          <img
-            src={data.image}
-            alt={data.title}
-            loading="lazy"
-            width={400}
-            height={400}
-          />
-        </li>
-        <li>
-          <h2>{data.title}</h2>
-        </li>
-        <li>
-          <p>{data.description}</p>
-        </li>
-        <li>
-          <p>{data.category}</p>
-        </li>
-        <li>
-          <p>{data.price?.toFixed(2)}</p>
-        </li>
-      </ul>
-      <button type="button">Buy</button>{" "}
-      <Link href="/products">უკან</Link>
+      <p>Loading...</p>
     </div>
-  );
+  )
+
+
+  if (error) return (
+    <div>
+      <p>Error: {error}</p>
+      <button onClick={loadById}>Reload</button>
+      <button onClick={() => route.back()} className={styles.backBtn}>Back</button>
+    </div> 
+  )
+
+  if (!data) return (
+    <div>
+      <p></p>
+    </div>
+  )
+  return (
+    <main className={styles.main}>
+      <button onClick={()=>route.back()} className={styles.backBtn}> Back </button>
+      <div>
+        <ul>
+          <li>
+            {
+              data && <img src={data.image} alt={data.title} width={500} height={500} loading="lazy" />
+            }
+          </li>
+          <li>
+            <p>{data.category}</p>
+          </li>
+          <li>
+            <p>{data.description}</p>
+          </li>
+          <li>
+            {data.title}
+          </li>
+          <li>
+            <p>USD - {data.price}</p>
+          </li>
+        </ul>
+        <button type="button">Buy</button>
+      </div>
+    </main>
+  )
+
 }
