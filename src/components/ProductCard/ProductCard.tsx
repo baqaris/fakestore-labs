@@ -1,32 +1,49 @@
+// src\components\ProductCard\ProductCard.tsx
+
 import type { RawProduct } from "@/src/lib/products";
-import styels from "./ProductCard.module.css";
+import styles from "./ProductCard.module.css";
 import Link from "next/link";
 
-
 type Props = {
-    p: RawProduct;
-    onAdd?: (p: RawProduct["id"]) => void;
-    count?: number;
-}
+  p: RawProduct;
+  onAdd?: (id: RawProduct["id"]) => void;
+  onRemoveOne?: (id: RawProduct["id"]) => void;
+  onClearItem?: (id: RawProduct["id"]) => void; // <- singluar
+  qty?: number;
+};
 
-export default function ProductCard({ p, onAdd, count = 0 }: Props) {
-    return (
-        <div className={styels.body}>
-            <div className={styels.information}>
-
-                <div className={styels.image}>
-                    <img src={p.image} alt={p.title} loading="lazy" className={styels.propsImg} />
-
-                </div>
-                <Link href={`/products/${p.id}`}>
-                    <p className={styels.description}>  {p.description} </p>
-                </Link>
-                <p className={p.title}>{p.title}</p>
-                <p className={styels.price}> USD - {p.price.toFixed(2)}</p>
-            </div>
-            <button onClick={() => onAdd?.(p.id)} className={styels.btn}>Add to Cart</button>
-
+export default function ProductCard({
+  p,
+  onAdd,
+  onRemoveOne,
+  onClearItem,
+  qty = 0,
+}: Props) {
+  return (
+    <div className={styles.body}>
+      <Link href={`/products/${p.id}`}>
+        <div className={styles.information}>
+          <div className={styles.image}>
+            <img src={p.image} alt={p.title} loading="lazy" className={styles.propsImg} />
+          </div>
+          <p className={styles.title}>{p.title}</p>
+          <p className={styles.price}>USD - {p.price.toFixed(2)}</p>
         </div>
-    )
+      </Link>
 
+      <div className={styles.qtyRow}>
+        <button className={styles.removeBtn} onClick={() => onRemoveOne?.(p.id)} type="button" disabled={qty <= 0}>-</button>
+
+        <button className={styles.btn} onClick={() => onAdd?.(p.id)} type="button">
+          Add to Cart
+        </button>
+
+        <button className={styles.addBtn} onClick={() => onAdd?.(p.id)} type="button">+</button>
+
+        <button className={styles.clearBtn} onClick={() => onClearItem?.(p.id)} type="button" disabled={qty <= 0}>
+          ✕
+        </button>
+      </div>
+    </div>
+  );
 }

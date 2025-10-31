@@ -1,0 +1,43 @@
+.container{
+    display: flex;
+    flex-direction: column;
+    background: rgba(28, 64, 94, 0.514);  
+    align-items: center;
+    padding: 15px;
+    gap:10px;
+   
+}
+
+.items{
+    list-style: none;
+    display: flex;
+    gap:35px;
+    flex-direction: column;
+
+}
+
+.saidBar{
+    width: 130px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    position: relative;
+}
+
+.toggleBtn{
+    display: flex;
+    border: none;
+    background: rgba(133, 114, 90, 0.37);
+    cursor: pointer;
+    align-items: center;
+    padding: 5px;
+    border-radius: 9999px;
+}
+
+.toggleBtn:hover{
+     background: rgba(156, 147, 135, 0.37);
+}
+
+.toggleBtn:active{
+     background: rgba(194, 191, 187, 0.37);
+}

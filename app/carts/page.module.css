@@ -1,0 +1,15 @@
+.main{
+    display: flex;
+    width: 100%;
+  align-items: center;
+    flex-direction: column;
+    gap:20px;
+}
+
+.btn{
+    display: flex;
+    width: 100px;
+    align-items: center;
+    justify-content: center;
+
+}

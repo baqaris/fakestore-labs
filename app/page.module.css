@@ -3,4 +3,5 @@
   flex-direction: column;
   gap:70px;
   padding: 15px;
+  align-items: center;
 }
