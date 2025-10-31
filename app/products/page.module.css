@@ -1,6 +1,6 @@
 .maincContainer {
   display: flex;
-  flex-direction: column;
+justify-content: space-between;
   gap: 30px;
   width: 100%;
   padding: 15px;
@@ -16,6 +16,7 @@
 }
 
 .inputContainer {
+border: none;
   max-width: 1200px;
   width: 100%;
   background: #0f5a5a8f;
@@ -27,16 +28,7 @@
 
 }
 
-.searchiput {
-  max-width: 1200px;
-  width: 100%;
-  display: flex;
-  background: black;
-  border: none;
-  padding: 5px;
-  height: 30px;
-  border-radius: 5px;
-}
+
 
 
 .clearBtn {
@@ -62,13 +54,12 @@
   background: rgb(160, 67, 30);
 }
 
-.selectConatainer {
-  display: flex;
+
+
+.select{
   width: 100px;
   height: 40px;
-  border: 1px solid #ccc;
-  background: rgb(8, 78, 110);
-  border-radius: 5px;
+  background-color: rgb(33, 59, 59);
 }
 
 .productContaienr {
@@ -101,4 +92,57 @@
 
 .spanNo{
   color: rgb(181, 238, 23);
+}
+
+.noResult{
+  color:brown;
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.noResulCont{
+  display: flex;
+  align-items: center;
+  width: 100%;
+  justify-content: center;
+ 
+}
+
+
+
+
+/*----------cart body----------------*/
+
+.secContainer{
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+
+}
+.cartBody{
+  display: flex;
+ 
+  background: rgb(28, 33, 39);
+  border-radius: 8px;
+  /* height: 100vh;წასაშლელად ტესტისთვის */
+  justify-content: center;
+}
+
+.openButton{
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+  background: none;
+  border: none;
+  width: 302px;
+  justify-content: center;
+ 
+}
+
+.cartCount{
+position: absolute;
+left: 49%;
+color: rgb(238, 240, 238);
+font-size: 16px;
 }

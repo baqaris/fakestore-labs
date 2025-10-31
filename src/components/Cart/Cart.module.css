@@ -1,0 +1,137 @@
+.asideContainer{
+display: flex;
+flex-direction: column;
+gap:15px;
+justify-content: center;
+border:1px solid rgba(245, 222, 179, 0.452);
+border-radius: 5px;
+}
+.cartBody{
+    display: flex;
+    flex-direction: column;
+    gap:5px;
+    background: rgba(17, 38, 56, 0.644);
+    width: 300px;
+    justify-content: center;
+    padding: 10px;
+}
+
+
+.emptyContainer{
+    width: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap:25px;
+    padding: 15px;
+}
+.emptyContainer{
+    font-size: 18px;
+    color: brown;
+}
+
+.inputMode{
+    width: 70px;
+    border-radius: 5px;
+    border: none;
+    padding: 5px;
+   
+}
+
+.producrtIdContainer{
+    display: flex;
+    list-style: none;
+    border:1px solid rgba(245, 222, 179, 0.479);
+    padding: 5px;
+    border-radius: 8px;
+    gap:5px;
+    flex-direction: column;
+}
+.butonsCont{
+    display: flex;
+    align-items: center;
+    gap:4px;
+}
+.butonsCont button{
+    display: flex;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    width: 20px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    background: rgba(255, 255, 0, 0.247);
+}
+
+.head a{
+    display: flex;
+   
+}
+
+.header{
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.products{
+    display: flex;
+    flex-direction: column;
+    gap:10px;
+ 
+}
+
+.cleatItem{
+    width: 100%;
+}
+.cleatItem button{
+    width: 100%;
+    border: none;
+    padding: 2px 5px;
+    border-radius: 5px;
+    background: rgba(165, 42, 42, 0.568);
+    cursor: pointer;
+}
+.cleatItem button:hover{
+       background: rgba(194, 54, 54, 0.568);
+}
+
+.ClearALl{
+    font-size: 16px;
+    border: none;
+    padding: 2px 4px;
+    border-radius: 5px;
+    background: brown;
+    cursor: pointer;
+        width: 100px;
+}
+.ClearALl:hover{
+    background: red;
+}
+
+.header button{
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+.checkOut{
+      font-size: 16px;
+    border: none;
+    padding: 2px 4px;
+    border-radius: 5px;
+    background: rgba(91, 165, 42, 0.582);
+    cursor: pointer;
+    width: 100px;
+}
+.checkOut:hover{
+        background: rgba(116, 190, 66, 0.767);
+}
+.twoBtn{
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+}

@@ -1,3 +1,5 @@
+// app\products\[id]\page.tsx
+
 "use client";
 
 import { useEffect, useState, useCallback, useRef } from "react";
@@ -21,7 +23,7 @@ export default function ProductById() {
 
   const ctrlRef = useRef<AbortController | null>(null);
 
-  if (!Number.isFinite || productId <= 0) {
+  if (!Number.isFinite(productId) || productId <= 0) {
     return notFound();
   }
 
@@ -68,7 +70,7 @@ export default function ProductById() {
       <p>Error: {error}</p>
       <button onClick={loadById}>Reload</button>
       <button onClick={() => route.back()} className={styles.backBtn}>Back</button>
-    </div> 
+    </div>
   )
 
   if (!data) return (
@@ -78,28 +80,32 @@ export default function ProductById() {
   )
   return (
     <main className={styles.main}>
-      <button onClick={()=>route.back()} className={styles.backBtn}> Back </button>
-      <div>
-        <ul>
+      <button onClick={() => route.back()} className={styles.backBtn}> Back </button>
+      <div className={styles.producrtId}>
+        <ul className={styles.apparance}>
           <li>
             {
               data && <img src={data.image} alt={data.title} width={500} height={500} loading="lazy" />
             }
           </li>
-          <li>
-            <p>{data.category}</p>
-          </li>
-          <li>
-            <p>{data.description}</p>
-          </li>
-          <li>
-            {data.title}
-          </li>
-          <li>
-            <p>USD - {data.price}</p>
-          </li>
+          <div className={styles.information}>
+            <li>
+              <p>{data.category}</p>
+            </li>
+            <li>
+              <p>{data.description}</p>
+            </li>
+            <li>
+              {data.title}
+            </li>
+            <li>
+              <p>USD - {data.price}</p>
+            </li>
+            <button type="button">Buy</button>
+          </div>
+
         </ul>
-        <button type="button">Buy</button>
+
       </div>
     </main>
   )
