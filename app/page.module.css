@@ -5,3 +5,13 @@
   padding: 15px;
   align-items: center;
 }
+
+.actionsContainer{
+  border: 1px solid rgba(65, 65, 129, 0.466);
+  padding: 5px 10px;
+  background: rgba(0, 128, 0, 0.432);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

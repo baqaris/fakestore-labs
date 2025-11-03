@@ -1,0 +1,102 @@
+.errorContainer{
+    display: flex;
+    width: 100%;
+    position: absolute;
+    background: rgba(31, 23, 4, 0.24);
+    height: 100vh;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    color: rgba(0, 255, 0, 0.932);
+}
+
+
+.main{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+    max-width: 1440px;
+    justify-content: center;
+    margin: 0 auto;
+    padding: 20px;
+    gap:50px;
+    background: rgba(6, 29, 56, 0.534);
+    position: relative;
+}
+.form{
+    display: flex;
+    flex-direction: column;
+    gap:15px;
+    background: rgba(7, 7, 24, 0.432);
+    width: 500px;
+    align-items: center;
+    padding:30px 10px ;
+    border-radius: 8px;
+
+}
+.form input{
+    width: 400px;
+    height: 30px;
+    padding: 8px 15px;
+    border: none;
+    background: none;
+    background: rgba(7, 110, 151, 0.226);
+    border-radius: 4px;
+    color: #ccc;
+}
+.inputError{
+    display: flex;
+    flex-direction: column;
+    gap:3px;
+    color: red;
+    font-size: 15px;
+}
+.title{
+    color: #ccc;
+    font-size: 17px;
+}
+
+.inputError textarea{
+    width: 400px;
+    height: 140px;
+    border: none;
+     background: rgba(7, 110, 151, 0.226);
+     padding: 5px 15px;
+
+}
+
+.buttons{
+    width: 400px;
+    align-items: center;
+    justify-content: flex-end;
+    display: flex;
+    gap:15px;
+}
+
+.buttons button{
+    width: 100px;
+    height: 30px;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    border: none;
+    background: none;
+    
+}
+.buttons :nth-child(1){
+    background: rgba(115, 151, 62, 0.411);
+}
+.buttons :nth-child(1):hover{
+    background: rgba(151, 196, 84, 0.548);
+}
+
+.buttons :nth-child(2){
+    background: rgba(255, 0, 0, 0.315);
+}
+.buttons :nth-child(2):hover{
+    background: rgba(255, 0, 0, 0.575);
+}

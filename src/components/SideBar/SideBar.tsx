@@ -12,8 +12,8 @@ export default function SideBar() {
     return (
         <div className={styles.container}>
             <button className={styles.toggleBtn} onClick={() => setIsOpen(p => !p)}>
-                {isOpen ?  (<img src="/left.svg" loading="lazy" width={35} height={35} alt="Close"/>):(<img src="/right.svg" loading="lazy" width={35} height={35} alt="Open"/>) 
-                   }
+                {isOpen ? (<img src="/left.svg" loading="lazy" width={30} height={30} alt="Close" />) : (<img src="/right.svg" loading="lazy" width={30} height={30} alt="Open" />)
+                }
             </button>
             {isOpen && (
                 <div className={styles.saidBar} >
