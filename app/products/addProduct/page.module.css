@@ -1,0 +1,55 @@
+.main{
+    display: flex;
+    align-items: center;
+    width: 100%;
+    flex-direction: column;
+}
+
+.errorContainer p{
+    color: red;
+    font-size: 32px;
+}
+
+.formContainer{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    align-items: center;
+    gap:25px;
+    background: rgba(16, 32, 41, 0.315);
+    padding: 20px;
+}
+
+.formContainer input{
+    width: 500px;
+    height: 25px;
+    background: none;
+    border: none;
+    border: 1px solid #fff;
+    padding: 5px;
+
+}
+
+.formContainer textarea{
+    width: 500px;
+    height: 100px;
+    padding: 5px;
+}
+
+
+.btn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 200px;
+    padding: 5px;
+    border: none;
+    background: rgba(30, 77, 50, 0.692);
+    border-radius: 4px;
+    cursor: pointer;
+
+}
+
+.btn:hover{
+     background: rgba(42, 107, 70, 0.692);
+}

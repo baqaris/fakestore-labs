@@ -3,6 +3,7 @@
 import type { RawProduct } from "@/src/lib/products";
 import styles from "./ProductCard.module.css";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 type Props = {
   p: RawProduct;
@@ -19,6 +20,8 @@ export default function ProductCard({
   onClearItem,
   qty = 0,
 }: Props) {
+
+  const router = useRouter()
   return (
     <div className={styles.body}>
       <Link href={`/products/${p.id}`}>
@@ -37,6 +40,9 @@ export default function ProductCard({
         <button className={styles.btn} onClick={() => onAdd?.(p.id)} type="button">
           Add to Cart
         </button>
+        <button onClick={()=>router.push(`/products/${p.id}/edit`)}
+          className={styles.editBtn}
+          >Edit</button>
 
         <button className={styles.addBtn} onClick={() => onAdd?.(p.id)} type="button">+</button>
 

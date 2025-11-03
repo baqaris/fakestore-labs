@@ -14,10 +14,8 @@ import { type RawProduct, fetchProduct } from "@/src/lib/products";
 import Link from "next/link";
 import styles from "./page.module.css";
 import ProductCard from "@/src/components/ProductCard/ProductCard";
-import Cart from "@/src/components/Cart/Cart";
 import useCart from "@/src/hooks/useCart";
 import CartProduct from "@/src/components/Cart/Cart";
-import { qty } from "@/src/lib/cart";
 type SortKey = "price_asc" | "price_desc" | "title_asc" | "title_desc";
 
 export default function ProductPage() {
