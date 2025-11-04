@@ -1,159 +1,210 @@
+// app\products\[id]\edit\page.tsx
+
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
-import { useRouter, useParams, notFound } from "next/navigation";
+import { useEffect, useState, useRef, useCallback } from "react";
 import type { RawProduct, NewProduct } from "@/src/lib/products";
-import { fetchProductById, fetchEditProduct } from "@/src/lib/products";
 import axios from "axios";
+import { fetchProductById, fetchEditProduct } from "@/src/lib/products";
 import styles from "./page.module.css";
+import { useParams, useRouter, notFound } from "next/navigation";
 
+
+type FieldError = Partial<{
+    title: string;
+    price: string;
+    image: string;
+    description: string;
+    category: string;
+}>
 
 export default function EditPage() {
     const [title, setTitle] = useState("");
+    const [price, setPrice] = useState<string>("");
     const [image, setImage] = useState("");
-    const [error, setError] = useState<string | null>(null);
     const [description, setDescription] = useState("");
     const [category, setCategory] = useState("");
-    const [price, setPrice] = useState<string>("");
-    const [loading, setLoading] = useState(false);
-    const [initLoading, setInintLoading] = useState(true);
+
+    const [loading, setLoading] = useState(true);
+    const [editLoading, setEditLoading] = useState(false);
+
+    const [error, setError] = useState<string | null>(null);
+    const [inputError, setInputError] = useState<FieldError>({});
+
+    const { id } = useParams<{ id: string }>();
+    const productId = Number(id);
+    if (!Number.isFinite(productId) || productId <= 0) {
+        return notFound();
+    }
 
     const router = useRouter();
     const ctrlRef = useRef<AbortController | null>(null);
 
-    const params = useParams<{ id: string | string[] }>();
-    const idStr = Array.isArray(params.id) ? params.id[0] : params.id;
-    const productId = Number(idStr);
-
-    if (!Number.isFinite(productId) || productId <= 0) {
-        return notFound();
-    }
 
     const load = useCallback(async () => {
         ctrlRef.current?.abort();
         const ctrl = new AbortController();
         ctrlRef.current = ctrl;
+
+
+
+        setLoading(true);
+        setError(null);
+        setInputError({});
         try {
-            setInintLoading(true);
-            setError(null);
             const data: RawProduct = await fetchProductById(productId, ctrl.signal);
             setTitle(data.title ?? "");
-            setImage(data.image ?? "");
             setPrice(String(data.price ?? ""));
-            setDescription(data.description ?? "");
+            setImage(data.image ?? "");
             setCategory(data.category ?? "");
-
+            setDescription(data.description ?? "");
         } catch (e: unknown) {
             if (axios.isCancel(e)) return;
             if (axios.isAxiosError(e)) {
-                setError(e?.message ?? "Editing failed");
+                setError(e?.message ?? "Loading of Product failed");
             } else {
-                setError("Unexpectable Error")
-            }
-        } finally {
-            setInintLoading(false);
-            if (ctrlRef.current === ctrl) ctrlRef.current = null;
-        }
-    }, [productId]);
-
-    useEffect(() => {
-        load();
-        return () => ctrlRef.current?.abort();
-    }, [load])
-
-
-    async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
-        e.preventDefault();
-        setError(null);
-
-        const p = Number(price);
-
-        if (!title.trim()) setError("title is Required");
-        if (!Number.isFinite(p) || p <= 0) setError("Price must be Possitive number");
-        if (!image.trim()) setError("Image URL is required!");
-
-        const body: NewProduct = {
-            title: title.trim(),
-            price: p,
-            image: image.trim(),
-            description: description.trim() || undefined,
-            category: category.trim() || undefined,
-
-        }
-
-
-        ctrlRef.current?.abort();
-        const ctrl = new AbortController();
-        ctrlRef.current = ctrl;
-        try {
-            setLoading(true);
-            await fetchEditProduct(productId, body, ctrl.signal);
-            router.push(`/products/${productId}`)
-        } catch (e: unknown) {
-            if (axios.isCancel(e)) return;
-            if (axios.isAxiosError(e)) {
-                setError(e?.message ?? "Editing failed!");
-            } else {
-                setError("Error!")
+                setError("Unknown Error please Refresh the page");
             }
         } finally {
             setLoading(false);
             if (ctrlRef.current === ctrl) ctrlRef.current = null;
         }
+
+    }, [productId]);
+
+    useEffect(() => {
+        load();
+        return () => ctrlRef.current?.abort()
+
+    }, [load]);
+
+
+    function validate(): FieldError {
+
+        const err: FieldError = {};
+        const p = Number(price);
+
+        if (!title.trim()) err.title = "Title is required";
+        if (!image.trim()) err.image = "Image URL is required";
+        if (!Number.isFinite(p)) {
+            err.price = "Price must be Number"
+        } else if (p < 0) {
+            err.price = "Price must be Possitive number!";
+        }
+        return err;
     }
 
-    if (initLoading) return (
-        <div className={styles.errorContainer}>
-            <p className={styles.loading}>Loading...</p>
+
+    async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+        e.preventDefault();
+        setInputError({});
+        setError(null);
+
+        const err = validate();
+        if (Object.keys(err).length > 0) {
+            setInputError(err);
+            return;
+        }
+
+        ctrlRef.current?.abort();
+        const ctrl = new AbortController();
+        ctrlRef.current = ctrl;
+        setEditLoading(true);
+
+        const p = Number(price);
+
+        const body: NewProduct = {
+            title: title.trim(),
+            image: image.trim(),
+            price: p,
+            category: category.trim() || undefined,
+            description: description.trim() || undefined,
+        }
+
+        try {
+
+            const update: NewProduct = await fetchEditProduct(productId, body, ctrl.signal);
+            if (update) {
+                router.push(`/products/${productId}`)
+            } else {
+                router.refresh();
+            }
+
+        } catch (e: unknown) {
+            if (axios.isCancel(e)) return;
+            if (axios.isAxiosError(e)) {
+                setError(e?.message ?? "Updating product failed");
+            } else {
+                setError("Unknow Error, try again!")
+            }
+        } finally {
+            setEditLoading(false);
+            if (ctrlRef.current == ctrl) ctrlRef.current = null;
+        }
+    }
+
+
+    if (loading) return (
+        <div className={styles.Loading}>
+            <p className={styles.LoadingParagrap}>
+                Loading...
+            </p>
         </div>
     )
 
     return (
         <main className={styles.main}>
+           {error && (
+             <div>
+                <p>Error:{error} Please Reload</p>
+                <button onClick={() => router.refresh()} className={styles.reloadBtn}> Relaod</button>
 
-            <h1>Edit Product</h1>
-            <form className={styles.form} onSubmit={onSubmit}>
-                <div className={styles.inputError}>
-                    <label className={styles.title} htmlFor="title"> Title   </label>
-                    <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Edit Title..." id="title" />
-                    {error && !title.trim() && <p>title is Required</p>}
+            </div>
+           )}
 
-                </div>
+            <h1>Edit Product </h1>
+            <form onSubmit={onSubmit}>
+                <label htmlFor="title">
+                    Title
+                    <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Edit title" id="title" />
+                    {inputError.title && <p className={styles.inputError}>{inputError.title}</p>}
+                </label>
 
-                <div className={styles.inputError}>
-                    <label className={styles.title} htmlFor="price"> Price   </label>
+                <label htmlFor="image">
+                    Image URL
+                    <input value={image} onChange={(e) => setImage(e.target.value)} placeholder="Edit Image URL..." id="image" />
+                    {inputError.image && <p className={styles.inputError}>{inputError.image}</p>}
+                </label>
+
+                <label htmlFor="price">
+                    Price
                     <input value={price} onChange={(e) => setPrice(e.target.value)} placeholder="Edit Price..." id="price" />
-                    {error && !price.trim() && <p>Price must Be Possitive number</p>}
-                </div>
+                    {inputError.price && <p className={styles.inputError}>{inputError.price}</p>}
+                </label>
 
-                <div className={styles.inputError}>
-                    <label className={styles.title} htmlFor="image"> Image URL  </label>
-                    <input value={image} onChange={(e) => setImage(e.target.value)} placeholder="Edit image URL..." id="image" />
-                    {error && !image.trim() && <p>Please Enter correct image URL!</p>}
-                </div>
+                <label htmlFor="category">
+                    category
+                    <input value={category} onChange={(e) => setCategory(e.target.value)} placeholder="Edit category..." id="category" />
+                </label>
 
-                <div className={styles.inputError}>
-                    <label className={styles.title} htmlFor="category"> Category  </label>
-                    <input value={category} onChange={(e) => setCategory(e.target.value)} placeholder="Edit Category..." id="category" />
-                    {error && !category.trim() && <p>Please Enter category!</p>}
-                </div>
+                <label htmlFor="descrip">
+                    description
+                    <textarea value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Edit description" id="descrip" />
+                </label>
 
-                <div className={styles.inputError}>
-                    <label className={styles.title} htmlFor="description"> Description  </label>
-                    <textarea value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Edit description..." id="description" />
-                    {error && !description.trim() && <p>Please Enter Description!</p>}
-                </div>
-                <div className={styles.buttons}>
+
+                <div className={styles.onSubmitBtn}>
                     <button type="submit">
-                        {loading ? "Saving..." : "Save product"}
+                        {editLoading ? "Saving..." : "Save Product"}
                     </button>
-                    <button type="button" onClick={() => router.push("/products")}>Cancel</button>
+                    <button onClick={() => router.push("/products")}>
+                        Cancel
 
-                </div>   
-                </form>
+                    </button>
+                </div>
+            </form>
         </main>
     )
-
 
 
 }
