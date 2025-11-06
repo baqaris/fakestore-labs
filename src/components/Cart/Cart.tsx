@@ -25,13 +25,14 @@ type Props = {
 
 
 export default function CartProduct({ items, totalPrice, onAdd,
-  onRemove, onClearAll, onClearItem, onQty
+  onRemove, onClearAll, onClearItem, onQty,
 }: Props) {
 
   const empty = items.length === 0;
   const AllItems = items.length;
 
   const route = useRouter();
+
 
 
   return (

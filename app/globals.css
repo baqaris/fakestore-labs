@@ -1,6 +1,5 @@
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+
   --header-h: 70px;
 
 
@@ -13,17 +12,11 @@
   --space-4: 24px;
   --radius: 12px;
   --shadow: 0 6px 24px rgba(17, 15, 15, 0.18);
+
+  --H1Color-1:#fff;
 }
 
 
-
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
 
 html,
 body {
@@ -33,7 +26,7 @@ body {
 
 body {
   color: var(--foreground);
-  background: var(--background);
+background: rgb(3, 3, 3);
   font-family: Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -54,8 +47,3 @@ a:hover {
   color: rgb(132, 206, 114);
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
-}

@@ -10,6 +10,7 @@ import styles from "./page.module.css";
 import { useParams, useRouter, notFound } from "next/navigation";
 
 
+
 type FieldError = Partial<{
     title: string;
     price: string;
@@ -17,6 +18,8 @@ type FieldError = Partial<{
     description: string;
     category: string;
 }>
+
+
 
 export default function EditPage() {
     const [title, setTitle] = useState("");
@@ -27,6 +30,8 @@ export default function EditPage() {
 
     const [loading, setLoading] = useState(true);
     const [editLoading, setEditLoading] = useState(false);
+
+
 
     const [error, setError] = useState<string | null>(null);
     const [inputError, setInputError] = useState<FieldError>({});
@@ -42,6 +47,7 @@ export default function EditPage() {
 
 
     const load = useCallback(async () => {
+
         ctrlRef.current?.abort();
         const ctrl = new AbortController();
         ctrlRef.current = ctrl;
@@ -51,6 +57,7 @@ export default function EditPage() {
         setLoading(true);
         setError(null);
         setInputError({});
+
         try {
             const data: RawProduct = await fetchProductById(productId, ctrl.signal);
             setTitle(data.title ?? "");
@@ -58,6 +65,7 @@ export default function EditPage() {
             setImage(data.image ?? "");
             setCategory(data.category ?? "");
             setDescription(data.description ?? "");
+
         } catch (e: unknown) {
             if (axios.isCancel(e)) return;
             if (axios.isAxiosError(e)) {
@@ -79,6 +87,8 @@ export default function EditPage() {
     }, [load]);
 
 
+
+
     function validate(): FieldError {
 
         const err: FieldError = {};
@@ -93,6 +103,9 @@ export default function EditPage() {
         }
         return err;
     }
+
+
+
 
 
     async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -144,6 +157,12 @@ export default function EditPage() {
     }
 
 
+
+
+
+
+
+
     if (loading) return (
         <div className={styles.Loading}>
             <p className={styles.LoadingParagrap}>
@@ -154,19 +173,19 @@ export default function EditPage() {
 
     return (
         <main className={styles.main}>
-           {error && (
-             <div>
-                <p>Error:{error} Please Reload</p>
-                <button onClick={() => router.refresh()} className={styles.reloadBtn}> Relaod</button>
+            {error && (
+                <div>
+                    <p>Error:{error} Please Reload</p>
+                    <button onClick={() => router.refresh()} className={styles.reloadBtn}> Relaod</button>
 
-            </div>
-           )}
+                </div>
+            )}
 
             <h1>Edit Product </h1>
             <form onSubmit={onSubmit}>
                 <label htmlFor="title">
                     Title
-                    <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Edit title" id="title" />
+                    <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Edit title" id="title"  onKeyDown={(e) =>{if(e.key === "Escape") setTitle("")} }/>
                     {inputError.title && <p className={styles.inputError}>{inputError.title}</p>}
                 </label>
 

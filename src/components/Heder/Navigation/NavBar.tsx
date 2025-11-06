@@ -4,8 +4,8 @@ import Link from "next/link";
 export default function Navbar() {
     return (
         <div className={styles.ravigation}>
-            <Link href="/products">
-                Products
+            <Link href="/products/addProduct/">
+                AddProduct
             </Link>
             <Link href="/contact">
                 Contact
