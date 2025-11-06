@@ -8,6 +8,7 @@ export default function Logo(){
         <div className={styles.headerlogo}>
           <Link href="/">
            <img src="/logo.png" alt="Fake store" loading="lazy" className={styles.logo}/>
+           <p>FAKE STORE</p>
            </Link> 
         </div>
     )

@@ -3,7 +3,11 @@
 import styles from "./SideBar.module.css";
 import { useState } from "react";
 
-export default function SideBar() {
+type Props ={
+    className?:string;
+}
+
+export default function SideBar({className}:Props) {
 
     const [isOpen, setIsOpen] = useState(false)
 

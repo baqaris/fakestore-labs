@@ -1,4 +1,15 @@
 .mode{
     display: flex;
     padding: 10px;
+    color: #fff;
+}
+
+.Btn{
+    padding: 10px;
+    background: rgba(9, 205, 231, 0.5);
+    font-weight: 700;
+    border-radius: 4px;
+}
+.Btn:hover{
+     background: rgba(9, 205, 231, 0.685);
 }

@@ -9,7 +9,7 @@ type Props = {
   p: RawProduct;
   onAdd?: (id: RawProduct["id"]) => void;
   onRemoveOne?: (id: RawProduct["id"]) => void;
-  onClearItem?: (id: RawProduct["id"]) => void; // <- singluar
+  onClearItem?: (id: RawProduct["id"]) => void; 
   qty?: number;
 };
 
@@ -46,9 +46,9 @@ export default function ProductCard({
 
         <button className={styles.addBtn} onClick={() => onAdd?.(p.id)} type="button">+</button>
 
-        <button className={styles.clearBtn} onClick={() => onClearItem?.(p.id)} type="button" disabled={qty <= 0}>
+        {/* <button className={styles.clearBtn} onClick={() => onClearItem?.(p.id)} type="button" disabled={qty <= 0}>
           ✕
-        </button>
+        </button> */}
       </div>
     </div>
   );

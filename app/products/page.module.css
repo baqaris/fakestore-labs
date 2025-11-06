@@ -1,9 +1,11 @@
 .maincContainer {
   display: flex;
-justify-content: space-between;
+  flex-direction: column;
+  justify-content: space-between;
   gap: 30px;
   width: 100%;
   padding: 15px;
+  position: relative;
 }
 
 .searchContainer {
@@ -16,7 +18,7 @@ justify-content: space-between;
 }
 
 .inputContainer {
-border: none;
+  border: none;
   max-width: 1200px;
   width: 100%;
   background: #0f5a5a8f;
@@ -28,6 +30,9 @@ border: none;
 
 }
 
+.firtsSection{
+  width: 100%;
+}
 
 
 
@@ -56,7 +61,7 @@ border: none;
 
 
 
-.select{
+.select {
   width: 100px;
   height: 40px;
   background-color: rgb(33, 59, 59);
@@ -68,20 +73,20 @@ border: none;
   flex-direction: column;
   width: 100%;
   align-items: flex-start;
-  
-  
+
+
 }
 
-.products{
+.products {
   display: flex;
-  gap:10px;
+  gap: 10px;
   width: 100%;
   flex-wrap: wrap;
   list-style: none;
 }
 
 
-.notFounded{
+.notFounded {
   width: 100%;
   display: flex;
   align-items: center;
@@ -90,22 +95,22 @@ border: none;
 
 }
 
-.spanNo{
+.spanNo {
   color: rgb(181, 238, 23);
 }
 
-.noResult{
-  color:brown;
+.noResult {
+  color: brown;
   font-size: 32px;
   font-weight: 800;
 }
 
-.noResulCont{
+.noResulCont {
   display: flex;
   align-items: center;
   width: 100%;
   justify-content: center;
- 
+
 }
 
 
@@ -113,22 +118,23 @@ border: none;
 
 /*----------cart body----------------*/
 
-.secContainer{
+.secContainer {
   display: flex;
   align-items: center;
   flex-direction: column;
 
 }
-.cartBody{
+
+.cartBody {
   display: flex;
- 
+
   background: rgb(28, 33, 39);
   border-radius: 8px;
   /* height: 100vh;წასაშლელად ტესტისთვის */
   justify-content: center;
 }
 
-.openButton{
+.openButton {
   display: flex;
   align-items: center;
   cursor: pointer;
@@ -137,12 +143,61 @@ border: none;
   border: none;
   width: 302px;
   justify-content: center;
- 
+
 }
 
-.cartCount{
-position: absolute;
-left: 49%;
-color: rgb(238, 240, 238);
-font-size: 16px;
+.cartCount {
+  position: absolute;
+  left: 49%;
+  color: rgb(238, 240, 238);
+  font-size: 16px;
+}
+
+.cartCont {
+  position: absolute;
+  top: 0;
+}
+
+.heder {
+  width: 100%;
+  height: 150px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.08)),
+    url("/intro.svg") center / cover no-repeat;
+
+
+  transition: transform 240ms cubic-bezier(.22, .61, .36, 1);
+  transform-origin: center;
+  will-change: transform;
+
+  transform: translateZ(0);
+}
+
+.heder:hover {
+  transform: scale(1.015);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heder {
+    transition: none;
+  }
+
+  .heder:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+
+.wrraper {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  gap: 15px;
 }
